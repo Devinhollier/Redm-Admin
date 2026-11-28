@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Admin Panel</title>
+</head>
+<body>
+  <!-- Toasts live outside #app so incoming-ticket prompts show even while the
+       panel itself is closed. -->
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <div id="app" class="app hidden">
+    <div class="ap-titlebar">
+      <div class="ap-brand">STRP<span>ADMIN</span></div>
+
+      <div class="ap-tabs">
+        <button id="tabPlayers" class="ap-tab active" data-mode="players">Players</button>
+        <button id="tabTickets" class="ap-tab" data-mode="tickets">Tickets</button>
+      </div>
+
+      <button id="btnClose" class="ap-x" aria-label="Close">&#10005;</button>
+    </div>
+
+    <div class="ap-body">
+      <div class="ap-left">
+        <div class="ap-search-row">
+          <input id="playerSearch" class="ap-search" placeholder="Search players..." />
+        </div>
+
+        <div id="playerList" class="ap-list scrollable">
+          <!-- rows injected -->
+        </div>
+
+        <div class="ap-staff">
+          <div class="ap-staff-head">Online Staff <span id="staffCount" class="ap-staff-count">0</span></div>
+          <div id="staffList" class="ap-staff-list scrollable">
+            <!-- staff rows injected -->
+          </div>
+        </div>
+      </div>
+
+      <div class="ap-right">
+        <div class="ap-detail-head">
+          <div id="detailTitle" class="ap-detail-title">Player Info</div>
+        </div>
+
+        <div id="playerDetails" class="ap-detail scrollable">
+          <div class="ap-empty">Select a player on the left.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ap-footer">
+      <div class="ap-footer-left">
+        <button id="btnTickets" class="btn btn-ticket">Tickets</button>
+        <div class="ap-ticket-counts">
+          <span class="tc tc-open"><strong id="tcOpen">0</strong> open</span>
+          <span class="tc tc-pending"><strong id="tcPending">0</strong> pending</span>
+          <span class="tc tc-resolved"><strong id="tcResolved">0</strong> resolved today</span>
+        </div>
+      </div>
+
+      <div class="ap-footer-right">
+        <span class="ap-hint">ESC</span>
+        <button id="btnCloseFooter" class="btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Modal -->
+  <div id="modalRoot" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close="1"></div>
+
+    <div class="modal-card">
+      <div class="modal-header">
+        <div id="modalTitle" class="modal-title">Modal</div>
+        <button id="modalX" class="modal-x" aria-label="Close">&#10005;</button>
+      </div>
+
+      <div id="modalBody" class="modal-body">
+        <!-- injected -->
+      </div>
+
+      <div class="modal-footer">
+        <button id="modalCancel" class="btn">Cancel</button>
+        <button id="modalOk" class="btn btn-primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin-ui-state.js"></script>
+  <script src="js/admin-ui-helpers.js"></script>
+  <script src="js/admin-ui-modal.js"></script>
+  <script src="js/admin-ui-render.js"></script>
+  <script src="js/admin-ui-actions.js"></script>
+  <script src="js/admin-ui-events.js"></script>
+  <script src="js/admin-ui-main.js"></script>
+</body>
+</html>
